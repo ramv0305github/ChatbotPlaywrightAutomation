@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Market Buddy</title>
+<meta name="claude:search" content="A mobile-style daily assistant for news, gold prices and stocks. Tap to get a web-searched briefing or gold rate, keep a list of holdings for a hold or sell view, and ask questions in a chat.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--fg:#17202e;--mute:#5d6778;--line:#dde1e8;--acc:#0d6b5f;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#10141b;--card:#1a202a;--fg:#e8ecf2;--mute:#9aa5b5;--line:#2c3441;--acc:#3cbfa9;--on:#06201c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(76px + env(safe-area-inset-bottom))}
+main{max-width:560px;margin:auto;padding:16px}h1{font-size:22px;margin:4px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+button,input,textarea{font:inherit;color:inherit;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:10px 12px}
+input,textarea{width:100%;margin-bottom:8px}button.p{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:600;width:100%}
+.out{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px}.m{color:var(--mute);font-size:13px}a{color:var(--acc);display:block;font-size:13px;margin-top:4px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;border:0;background:none;color:var(--mute);font-size:14px}nav button[aria-selected=true]{color:var(--acc);font-weight:700}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<section id="today"><h1>Today</h1>
+<div class="card"><button class="p" data-run="news">Get today's briefing</button><div id="news"></div></div></section>
+
+<section id="gold" hidden><h1>Gold price</h1>
+<div class="card"><input id="city" aria-label="City" placeholder="Your city (e.g. Mumbai)"><button class="p" data-run="goldr">Check gold rate</button><div id="goldr"></div></div></section>
+
+<section id="stocks" hidden><h1>My stocks</h1>
+<div class="card">
+<input id="sname" aria-label="Company name" placeholder="Company name (e.g. Infosys)">
+<input id="sprice" aria-label="Buy price" type="number" inputmode="decimal" placeholder="Your buy price (₹)">
+<input id="sterm" aria-label="How long you plan to hold" placeholder="How long you plan to hold (e.g. 3 years)">
+<button class="p" id="add">Add stock</button></div>
+<div id="list"></div></section>
+
+<section id="ask" hidden><h1>Ask</h1>
+<div id="chat"></div>
+<div class="card"><textarea id="q" rows="2" aria-label="Your question" placeholder="Ask about news, markets or gold"></textarea><button class="p" id="send">Send</button></div></section>
+
+<p class="m">AI research aid, not registered financial advice. Prices come from web search and may be delayed or wrong, so check your broker or jeweller before acting.</p>
+</main>
+<nav>
+<button data-tab="today" aria-selected="true">Today</button><button data-tab="gold" aria-selected="false">Gold</button><button data-tab="stocks" aria-selected="false">My stocks</button><button data-tab="ask" aria-selected="false">Ask</button>
+</nav>
+<script>
+const $=i=>document.getElementById(i);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const now=()=>new Date().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'});
+const ready=window.claude?.use?window.claude.use('sample'):Promise.resolve(null);
+const el=(t,text,cls)=>{const e=document.createElement(t);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+const base=()=>`The time now is ${now()} (India). Search the web for current facts. Reply in plain text with no markdown, short and easy to read on a phone. State the date of every price. If you cannot find something, say so and do not guess.`;
+function show(box,r){box.replaceChildren(el('div',r.text,'out'));if(r.at)box.append(el('div','Fetched '+r.at,'m'));
+(r.sources||[]).slice(0,5).forEach(s=>{if(!/^https?:/.test(s.url))return;const a=el('a',s.title||s.url);a.href=s.url;a.target='_blank';a.rel='noopener';box.append(a)})}
+async function run(box,input,btn){
+ btn.disabled=true;const out=el('div','Searching… this can take a minute','out');box.replaceChildren(out);
+ try{const s=await ready;if(!s){out.textContent='Open this inside Claude while signed in to use it.';return}
+  const lim=await s.limits();if(!lim.webSearch){out.textContent='Web search is not available in this view, so current prices cannot be checked.';return}
+  const r=await s(input,{webSearch:true,cache:false,onText:({text})=>out.textContent=text});
+  const res={text:r.text+(r.truncated?'\n(cut short)':''),sources:r.sources,at:now()};show(box,res);return res}
+ catch(e){out.textContent=e.code==='rate_limited'?'You have hit your usage limit. Try again later.':'Could not get an answer ('+(e.code||'error')+'). Please try again.'}
+ finally{btn.disabled=false}}
+const prompts={
+ news:()=>base()+' Give a daily briefing: 5 top current affairs (India and world), then Sensex and Nifty levels with what moved them.',
+ goldr:()=>base()+` Give today's gold rate per 10 grams in ${$('city').value.trim()||'India'} for 24K and 22K, the change from the previous day, and the main reasons. Say whether making charges and GST are included.`};
+document.querySelectorAll('[data-run]').forEach(b=>{const id=b.dataset.run,old=load('mb-'+id);if(old)show($(id),old);
+ b.onclick=async()=>{const r=await run($(id),prompts[id](),b);if(r)save('mb-'+id,r)}});
+$('city').value=load('mb-city','');$('city').onchange=e=>save('mb-city',e.target.value);
+let stocks=load('mb-stocks',[]);
+function draw(){const list=$('list');list.replaceChildren();
+ if(!stocks.length)list.append(el('p','No stocks yet. Add one above.','m'));
+ stocks.forEach(s=>{const c=el('div','','card'),box=el('div'),go=el('button','Hold or sell?','p'),del=el('button','Remove');
+  c.append(el('strong',s.name),el('div',`Bought at ₹${s.price||'?'} · Horizon: ${s.term||'not set'}`,'m'),go,box,del);
+  del.style.marginTop='8px';if(s.last)show(box,s.last);
+  go.onclick=async()=>{const r=await run(box,base()+` I hold shares of "${s.name}" (India listed unless clearly otherwise), bought at Rs ${s.price||'unknown'} per share, planned holding period: ${s.term||'not stated'}. Give: latest price and my gain or loss percentage (mind any splits or bonus issues), recent results and news, valuation against peers, the case for holding, the case for selling, then your leaning (Hold, Sell, or Unclear) with your confidence and what would change it.`,go);if(r){s.last=r;save('mb-stocks',stocks)}};
+  let armed=false;del.onclick=()=>{if(!armed){armed=true;del.textContent='Tap again to remove';return}stocks=stocks.filter(x=>x!==s);save('mb-stocks',stocks);draw()};
+  list.append(c)})}
+$('add').onclick=()=>{const name=$('sname').value.trim();if(!name){$('sname').focus();return}
+ stocks.push({name,price:$('sprice').value,term:$('sterm').value.trim()});save('mb-stocks',stocks);['sname','sprice','sterm'].forEach(i=>$(i).value='');draw()};
+draw();
+const history=[];
+$('send').onclick=async()=>{const q=$('q').value.trim();if(!q)return;$('q').value='';
+ const c=el('div','','card'),box=el('div');c.append(el('strong',q),box);$('chat').append(c);
+ const msgs=[...history.slice(-6),{role:'user',content:q}];
+ const r=await run(box,[{role:'user',content:base()+' You are my assistant for current affairs, stocks and gold.'},{role:'assistant',content:'Understood.'},...msgs],$('send'));
+ if(r)history.push({role:'user',content:q},{role:'assistant',content:r.text});else $('q').value=q};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>{x.setAttribute('aria-selected',x===b);$(x.dataset.tab).hidden=x!==b});scrollTo(0,0)});
+</script>
+</body>
+</html>
