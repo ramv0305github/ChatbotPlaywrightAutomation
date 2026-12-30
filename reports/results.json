@@ -1,0 +1,1958 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "E:\\Ram V\\Market Buddy\\Market_Buddy_Automation\\market-buddy-tests\\node_modules\\@playwright\\test\\cli.js",
+      "test"
+    ],
+    "configFile": "E:\\Ram V\\Market Buddy\\Market_Buddy_Automation\\market-buddy-tests\\playwright.config.js",
+    "rootDir": "E:/Ram V/Market Buddy/Market_Buddy_Automation/market-buddy-tests/.features-gen",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/Ram V/Market Buddy/Market_Buddy_Automation/market-buddy-tests/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "android-chrome",
+        "name": "android-chrome",
+        "testDir": "E:/Ram V/Market Buddy/Market_Buddy_Automation/market-buddy-tests/.features-gen",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "reports/html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "reports/results.json"
+        }
+      ],
+      [
+        "E:\\Ram V\\Market Buddy\\Market_Buddy_Automation\\market-buddy-tests\\support\\extentReporter.js",
+        {
+          "outputFile": "reports/extent-report.html"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 2,
+    "webServer": {
+      "command": "node support/server.js",
+      "url": "http://127.0.0.1:4173",
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "features\\briefing.feature.spec.js",
+      "file": "features/briefing.feature.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Daily briefing",
+          "file": "features/briefing.feature.spec.js",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Get today's briefing",
+              "ok": true,
+              "tags": [
+                "briefing",
+                "TC03",
+                "smoke"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "android-chrome",
+                  "projectName": "android-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 824,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Given the AI will answer \"Sensex closed higher\"",
+                          "duration": 22
+                        },
+                        {
+                          "title": "When I tap \"Get today's briefing\"",
+                          "duration": 133
+                        },
+                        {
+                          "title": "Then I see \"Sensex closed higher\"",
+                          "duration": 26
+                        },
+                        {
+                          "title": "And I see \"Fetched\"",
+                          "duration": 12
+                        },
+                        {
+                          "title": "And the AI is asked with web search about \"daily briefing\"",
+                          "duration": 25
+                        }
+                      ],
+                      "startTime": "2026-12-30T11:57:16.867Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7fb2b37f18eacc99e701-fcd70fca385b230d5469",
+              "file": "features/briefing.feature.spec.js",
+              "line": 10,
+              "column": 7
+            },
+            {
+              "title": "Button is locked while loading",
+              "ok": true,
+              "tags": [
+                "briefing",
+                "TC04"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "android-chrome",
+                  "projectName": "android-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 939,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Given the AI response is delayed",
+                          "duration": 16
+                        },
+                        {
+                          "title": "When I tap \"Get today's briefing\"",
+                          "duration": 118
+                        },
+                        {
+                          "title": "Then I see \"Searching\"",
+                          "duration": 25
+                        },
+                        {
+                          "title": "And the \"Get today's briefing\" button is disabled",
+                          "duration": 13
+                        },
+                        {
+                          "title": "When the delayed response arrives",
+                          "duration": 43
+                        },
+                        {
+                          "title": "Then the \"Get today's briefing\" button is enabled",
+                          "duration": 16
+                        }
+                      ],
+                      "startTime": "2026-12-30T11:57:16.855Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7fb2b37f18eacc99e701-b0d001e4026e4615286d",
+              "file": "features/briefing.feature.spec.js",
+              "line": 18,
+              "column": 7
+            },
+            {
+              "title": "Last briefing is kept after reload",
+              "ok": true,
+              "tags": [
+                "briefing",
+                "TC05"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "android-chrome",
+                  "projectName": "android-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 619,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Given the AI will answer \"Saved briefing text\"",
+                          "duration": 12
+                        },
+                        {
+                          "title": "When I tap \"Get today's briefing\"",
+                          "duration": 113
+                        },
+                        {
+                          "title": "Then I see \"Saved briefing text\"",
+                          "duration": 13
+                        },
+                        {
+                          "title": "When I reload the app",
+                          "duration": 30
+                        },
+                        {
+                          "title": "Then I see \"Saved briefing text\"",
+                          "duration": 36
+                        }
+                      ],
+                      "startTime": "2026-12-30T11:57:18.002Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7fb2b37f18eacc99e701-ba2e9a137f6cf5f82e02",
+              "file": "features/briefing.feature.spec.js",
+              "line": 27,
+              "column": 7
+            },
+            {
+              "title": "Only web links are shown, five at most",
+              "ok": true,
+              "tags": [
+                "briefing",
+                "TC06"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "android-chrome",
+                  "projectName": "android-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 598,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Given the AI will return these sources",
+                          "duration": 16
+                        },
+                        {
+                          "title": "When I tap \"Get today's briefing\"",
+                          "duration": 133
+                        },
+                        {
+                          "title": "Then 4 source links are shown",
+                          "duration": 16
+                        }
+                      ],
+                      "startTime": "2026-12-30T11:57:18.112Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7fb2b37f18eacc99e701-f0e6b1ff8e338021aab4",
+              "file": "features/briefing.feature.spec.js",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "A cut short answer is labelled",
+              "ok": true,
+              "tags": [
+                "briefing",
+                "TC07"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "android-chrome",
+                  "projectName": "android-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 592,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Given the AI answer is cut short",
+                          "duration": 11
+                        },
+                        {
+                          "title": "When I tap \"Get today's briefing\"",
+                          "duration": 153
+                        },
+                        {
+                          "title": "Then I see \"(cut short)\"",
+                          "duration": 18
+                        }
+                      ],
+                      "startTime": "2026-12-30T11:57:18.668Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7fb2b37f18eacc99e701-098c2e1f6c069b9ea1b6",
+              "file": "features/briefing.feature.spec.js",
+              "line": 41,
+              "column": 7
+            },
+            {
+              "title": "HTML in an answer is shown as plain text",
+              "ok": true,
+              "tags": [
+                "briefing",
+                "TC08",
+                "security"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "android-chrome",
+                  "projectName": "android-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 626,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Given the AI will answer \"<img src=x onerror=alert(1)>\"",
+                          "duration": 13
+                        },
+                        {
+                          "title": "When I tap \"Get today's briefing\"",
+                          "duration": 109
+                        },
+                        {
+                          "title": "Then I see \"<img src=x onerror=alert(1)>\"",
+                          "duration": 18
+                        },
+                        {
+                          "title": "And no element is created from the answer",
+                          "duration": 27
+                        }
+                      ],
+                      "startTime": "2026-12-30T11:57:18.740Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7fb2b37f18eacc99e701-b3395d25aa42c889627e",
+              "file": "features/briefing.feature.spec.js",
+              "line": 47,
+              "column": 7
+            },
+            {
+              "title": "AI is unavailable",
+              "ok": true,
+              "tags": [
+                "briefing",
+                "TC10",
+                "negative"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "android-chrome",
+                  "projectName": "android-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 828,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Given the AI is unavailable",
+                          "duration": 80
+                        },
+                        {
+                          "title": "When I tap \"Get today's briefing\"",
+                          "duration": 134
+                        },
+                        {
+                          "title": "Then I see \"Open this inside Claude while signed in\"",
+                          "duration": 14
+                        }
+                      ],
+                      "startTime": "2026-12-30T11:57:20.030Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7fb2b37f18eacc99e701-cbc7c8529591ef918d42",
+              "file": "features/briefing.feature.spec.js",
+              "line": 72,
+              "column": 7
+            },
+            {
+              "title": "Web search is unavailable",
+              "ok": true,
+              "tags": [
+                "briefing",
+                "TC11",
+                "negative"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "android-chrome",
+                  "projectName": "android-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 736,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Given web search is unavailable",
+                          "duration": 20
+                        },
+                        {
+                          "title": "When I tap \"Get today's briefing\"",
+                          "duration": 114
+                        },
+                        {
+                          "title": "Then I see \"Web search is not available\"",
+                          "duration": 13
+                        },
+                        {
+                          "title": "And the AI is not called",
+                          "duration": 9
+                        }
+                      ],
+                      "startTime": "2026-12-30T11:57:20.115Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7fb2b37f18eacc99e701-354eb6bb75f9efabeaf3",
+              "file": "features/briefing.feature.spec.js",
+              "line": 78,
+              "column": 7
+            }
+          ],
+          "suites": [
+            {
+              "title": "Error is explained when the call fails with <code>",
+              "file": "features/briefing.feature.spec.js",
+              "line": 54,
+              "column": 8,
+              "specs": [
+                {
+                  "title": "Error is explained when the call fails with rate_limited",
+                  "ok": true,
+                  "tags": [
+                    "briefing",
+                    "TC09",
+                    "negative"
+                  ],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "android-chrome",
+                      "projectName": "android-chrome",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 718,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "steps": [
+                            {
+                              "title": "Given the AI will fail with \"rate_limited\"",
+                              "duration": 43
+                            },
+                            {
+                              "title": "When I tap \"Get today's briefing\"",
+                              "duration": 113
+                            },
+                            {
+                              "title": "Then I see \"You have hit your usage limit\"",
+                              "duration": 16
+                            },
+                            {
+                              "title": "And the \"Get today's briefing\" button is enabled",
+                              "duration": 9
+                            }
+                          ],
+                          "startTime": "2026-12-30T11:57:19.284Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "7fb2b37f18eacc99e701-80632100b4eedd322cb1",
+                  "file": "features/briefing.feature.spec.js",
+                  "line": 56,
+                  "column": 9
+                },
+                {
+                  "title": "Error is explained when the call fails with unknown",
+                  "ok": true,
+                  "tags": [
+                    "briefing",
+                    "TC09",
+                    "negative"
+                  ],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "android-chrome",
+                      "projectName": "android-chrome",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 699,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "steps": [
+                            {
+                              "title": "Given the AI will fail with \"unknown\"",
+                              "duration": 12
+                            },
+                            {
+                              "title": "When I tap \"Get today's briefing\"",
+                              "duration": 96
+                            },
+                            {
+                              "title": "Then I see \"Could not get an answer (unknown)\"",
+                              "duration": 14
+                            },
+                            {
+                              "title": "And the \"Get today's briefing\" button is enabled",
+                              "duration": 33
+                            }
+                          ],
+                          "startTime": "2026-12-30T11:57:19.392Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "7fb2b37f18eacc99e701-920473acaca8e41b42d7",
+                  "file": "features/briefing.feature.spec.js",
+                  "line": 63,
+                  "column": 9
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "features\\chat.feature.spec.js",
+      "file": "features/chat.feature.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Ask a question",
+          "file": "features/chat.feature.spec.js",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Ask a question",
+              "ok": true,
+              "tags": [
+                "chat",
+                "TC24",
+                "smoke"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "android-chrome",
+                  "projectName": "android-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 959,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Given the AI will answer \"Gold rose on a weak dollar\"",
+                          "duration": 10
+                        },
+                        {
+                          "title": "When I ask the question \"Why did gold rise?\"",
+                          "duration": 110
+                        },
+                        {
+                          "title": "Then the chat shows \"Why did gold rise?\"",
+                          "duration": 12
+                        },
+                        {
+                          "title": "And the chat shows \"Gold rose on a weak dollar\"",
+                          "duration": 10
+                        }
+                      ],
+                      "startTime": "2026-12-30T11:57:20.884Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "010ba6bdd71b36e302d0-6d5a4edd53f569d722e0",
+              "file": "features/chat.feature.spec.js",
+              "line": 11,
+              "column": 7
+            },
+            {
+              "title": "A follow-up includes the earlier question",
+              "ok": true,
+              "tags": [
+                "chat",
+                "TC25"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "android-chrome",
+                  "projectName": "android-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1088,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Given the AI will answer \"First answer\"",
+                          "duration": 10
+                        },
+                        {
+                          "title": "When I ask the question \"First question\"",
+                          "duration": 108
+                        },
+                        {
+                          "title": "Then the chat shows \"First answer\"",
+                          "duration": 14
+                        },
+                        {
+                          "title": "When I ask the question \"Second question\"",
+                          "duration": 70
+                        },
+                        {
+                          "title": "Then the AI is asked with web search about \"First question\"",
+                          "duration": 46
+                        }
+                      ],
+                      "startTime": "2026-12-30T11:57:20.885Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "010ba6bdd71b36e302d0-0566f23963ddd08cac52",
+              "file": "features/chat.feature.spec.js",
+              "line": 18,
+              "column": 7
+            },
+            {
+              "title": "A blank question is ignored",
+              "ok": true,
+              "tags": [
+                "chat",
+                "TC26",
+                "negative"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "android-chrome",
+                  "projectName": "android-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 803,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "When I ask the question \"   \"",
+                          "duration": 233
+                        },
+                        {
+                          "title": "Then the chat is empty",
+                          "duration": 41
+                        },
+                        {
+                          "title": "And the AI is not called",
+                          "duration": 21
+                        }
+                      ],
+                      "startTime": "2026-12-30T11:57:21.865Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "010ba6bdd71b36e302d0-136bd5694c0cf3dcc4e6",
+              "file": "features/chat.feature.spec.js",
+              "line": 26,
+              "column": 7
+            },
+            {
+              "title": "The question is restored after a failure",
+              "ok": true,
+              "tags": [
+                "chat",
+                "TC27",
+                "negative"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "android-chrome",
+                  "projectName": "android-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 859,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Given the AI will fail with \"unknown\"",
+                          "duration": 12
+                        },
+                        {
+                          "title": "When I ask the question \"Is the market open?\"",
+                          "duration": 133
+                        },
+                        {
+                          "title": "Then the chat shows \"Could not get an answer\"",
+                          "duration": 26
+                        },
+                        {
+                          "title": "And the question box contains \"Is the market open?\"",
+                          "duration": 34
+                        }
+                      ],
+                      "startTime": "2026-12-30T11:57:21.999Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "010ba6bdd71b36e302d0-f60c7e0a82dd5bb4bee4",
+              "file": "features/chat.feature.spec.js",
+              "line": 32,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "features\\gold.feature.spec.js",
+      "file": "features/gold.feature.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Gold price",
+          "file": "features/gold.feature.spec.js",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Check the rate for a city",
+              "ok": true,
+              "tags": [
+                "gold",
+                "TC12",
+                "smoke"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "android-chrome",
+                  "projectName": "android-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 776,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Given the AI will answer \"24K rate for Mumbai\"",
+                          "duration": 10
+                        },
+                        {
+                          "title": "When I enter the city \"Mumbai\"",
+                          "duration": 93
+                        },
+                        {
+                          "title": "And I tap \"Check gold rate\"",
+                          "duration": 93
+                        },
+                        {
+                          "title": "Then I see \"24K rate for Mumbai\"",
+                          "duration": 13
+                        },
+                        {
+                          "title": "And the AI is asked with web search about \"in Mumbai\"",
+                          "duration": 35
+                        }
+                      ],
+                      "startTime": "2026-12-30T11:57:22.711Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "295aefe1bfcb0f250eb6-ca22b9bc6cf3e50b97ce",
+              "file": "features/gold.feature.spec.js",
+              "line": 11,
+              "column": 7
+            },
+            {
+              "title": "India is used when no city is given",
+              "ok": true,
+              "tags": [
+                "gold",
+                "TC13"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "android-chrome",
+                  "projectName": "android-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 668,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "When I tap \"Check gold rate\"",
+                          "duration": 98
+                        },
+                        {
+                          "title": "Then the AI is asked with web search about \"in India\"",
+                          "duration": 17
+                        }
+                      ],
+                      "startTime": "2026-12-30T11:57:22.917Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "295aefe1bfcb0f250eb6-eb6d0ff383b33f216869",
+              "file": "features/gold.feature.spec.js",
+              "line": 19,
+              "column": 7
+            },
+            {
+              "title": "City is remembered",
+              "ok": true,
+              "tags": [
+                "gold",
+                "TC14"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "android-chrome",
+                  "projectName": "android-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 746,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "When I enter the city \"Pune\"",
+                          "duration": 70
+                        },
+                        {
+                          "title": "And I reload the app",
+                          "duration": 58
+                        },
+                        {
+                          "title": "And I go to the \"Gold\" tab",
+                          "duration": 108
+                        },
+                        {
+                          "title": "Then the city field shows \"Pune\"",
+                          "duration": 11
+                        }
+                      ],
+                      "startTime": "2026-12-30T11:57:23.561Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "295aefe1bfcb0f250eb6-16afb617a608e2951e0e",
+              "file": "features/gold.feature.spec.js",
+              "line": 24,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "features\\navigation.feature.spec.js",
+      "file": "features/navigation.feature.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Navigation",
+          "file": "features/navigation.feature.spec.js",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Today is the default screen",
+              "ok": true,
+              "tags": [
+                "navigation",
+                "TC01",
+                "smoke"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "android-chrome",
+                  "projectName": "android-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 549,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Then the \"Today\" screen is shown",
+                          "duration": 138
+                        },
+                        {
+                          "title": "And I see \"not registered financial advice\"",
+                          "duration": 16
+                        }
+                      ],
+                      "startTime": "2026-12-30T11:57:23.656Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "51588a0f6b5077a1f114-a53c07d8252609975512",
+              "file": "features/navigation.feature.spec.js",
+              "line": 10,
+              "column": 7
+            }
+          ],
+          "suites": [
+            {
+              "title": "Switch to the <tab> screen",
+              "file": "features/navigation.feature.spec.js",
+              "line": 15,
+              "column": 8,
+              "specs": [
+                {
+                  "title": "Switch to the Gold screen",
+                  "ok": true,
+                  "tags": [
+                    "navigation",
+                    "TC02",
+                    "smoke"
+                  ],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "android-chrome",
+                      "projectName": "android-chrome",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 749,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "steps": [
+                            {
+                              "title": "When I go to the \"Gold\" tab",
+                              "duration": 74
+                            },
+                            {
+                              "title": "Then the \"Gold\" screen is shown",
+                              "duration": 75
+                            }
+                          ],
+                          "startTime": "2026-12-30T11:57:24.249Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "51588a0f6b5077a1f114-bae0771b6af18937100c",
+                  "file": "features/navigation.feature.spec.js",
+                  "line": 17,
+                  "column": 9
+                },
+                {
+                  "title": "Switch to the My stocks screen",
+                  "ok": true,
+                  "tags": [
+                    "navigation",
+                    "TC02",
+                    "smoke"
+                  ],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "android-chrome",
+                      "projectName": "android-chrome",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 618,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "steps": [
+                            {
+                              "title": "When I go to the \"My stocks\" tab",
+                              "duration": 98
+                            },
+                            {
+                              "title": "Then the \"My stocks\" screen is shown",
+                              "duration": 61
+                            }
+                          ],
+                          "startTime": "2026-12-30T11:57:24.343Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "51588a0f6b5077a1f114-77b7cada1950dcd8b731",
+                  "file": "features/navigation.feature.spec.js",
+                  "line": 22,
+                  "column": 9
+                },
+                {
+                  "title": "Switch to the Ask screen",
+                  "ok": true,
+                  "tags": [
+                    "navigation",
+                    "TC02",
+                    "smoke"
+                  ],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "android-chrome",
+                      "projectName": "android-chrome",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 535,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "steps": [
+                            {
+                              "title": "When I go to the \"Ask\" tab",
+                              "duration": 81
+                            },
+                            {
+                              "title": "Then the \"Ask\" screen is shown",
+                              "duration": 66
+                            }
+                          ],
+                          "startTime": "2026-12-30T11:57:24.992Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "51588a0f6b5077a1f114-2f70f6895afd826b2eb8",
+                  "file": "features/navigation.feature.spec.js",
+                  "line": 27,
+                  "column": 9
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "features\\stocks.feature.spec.js",
+      "file": "features/stocks.feature.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "My stocks",
+          "file": "features/stocks.feature.spec.js",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Add a stock",
+              "ok": true,
+              "tags": [
+                "stocks",
+                "TC15",
+                "smoke"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "android-chrome",
+                  "projectName": "android-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 697,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "When I add the stock \"Infosys\" bought at \"1500\" for \"3 years\"",
+                          "duration": 137
+                        },
+                        {
+                          "title": "Then 1 stocks are listed",
+                          "duration": 12
+                        },
+                        {
+                          "title": "And the card for \"Infosys\" shows \"Bought at ₹1500 · Horizon: 3 years\"",
+                          "duration": 14
+                        },
+                        {
+                          "title": "And the stock form is empty",
+                          "duration": 46
+                        }
+                      ],
+                      "startTime": "2026-12-30T11:57:25.062Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "413cd75fab341fca7b33-12a890d2d0022cc09cc7",
+              "file": "features/stocks.feature.spec.js",
+              "line": 11,
+              "column": 7
+            },
+            {
+              "title": "Only the company name is required",
+              "ok": true,
+              "tags": [
+                "stocks",
+                "TC16"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "android-chrome",
+                  "projectName": "android-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 619,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "When I add the stock \"TCS\" bought at \"\" for \"\"",
+                          "duration": 128
+                        },
+                        {
+                          "title": "Then the card for \"TCS\" shows \"Bought at ₹? · Horizon: not set\"",
+                          "duration": 19
+                        }
+                      ],
+                      "startTime": "2026-12-30T11:57:25.585Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "413cd75fab341fca7b33-74950198a05caace58b7",
+              "file": "features/stocks.feature.spec.js",
+              "line": 18,
+              "column": 7
+            },
+            {
+              "title": "A stock without a name is not added",
+              "ok": true,
+              "tags": [
+                "stocks",
+                "TC17",
+                "negative"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "android-chrome",
+                  "projectName": "android-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 541,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "When I tap \"Add stock\"",
+                          "duration": 34
+                        },
+                        {
+                          "title": "Then 0 stocks are listed",
+                          "duration": 14
+                        },
+                        {
+                          "title": "And I see \"No stocks yet\"",
+                          "duration": 10
+                        },
+                        {
+                          "title": "And the company name field has focus",
+                          "duration": 10
+                        }
+                      ],
+                      "startTime": "2026-12-30T11:57:25.820Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "413cd75fab341fca7b33-34455882007060136d49",
+              "file": "features/stocks.feature.spec.js",
+              "line": 23,
+              "column": 7
+            },
+            {
+              "title": "Stocks are kept after reload",
+              "ok": true,
+              "tags": [
+                "stocks",
+                "TC18"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "android-chrome",
+                  "projectName": "android-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 780,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "When I add the stock \"Infosys\" bought at \"1500\" for \"3 years\"",
+                          "duration": 145
+                        },
+                        {
+                          "title": "And I reload the app",
+                          "duration": 38
+                        },
+                        {
+                          "title": "And I go to the \"My stocks\" tab",
+                          "duration": 81
+                        },
+                        {
+                          "title": "Then 1 stocks are listed",
+                          "duration": 28
+                        }
+                      ],
+                      "startTime": "2026-12-30T11:57:26.232Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "413cd75fab341fca7b33-a47b0caeed86fff40673",
+              "file": "features/stocks.feature.spec.js",
+              "line": 30,
+              "column": 7
+            },
+            {
+              "title": "Ask hold or sell",
+              "ok": true,
+              "tags": [
+                "stocks",
+                "TC19",
+                "smoke"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "android-chrome",
+                  "projectName": "android-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 766,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Given the AI will answer \"Leaning: Hold\"",
+                          "duration": 10
+                        },
+                        {
+                          "title": "When I add the stock \"Infosys\" bought at \"1500\" for \"3 years\"",
+                          "duration": 142
+                        },
+                        {
+                          "title": "And I ask hold or sell for \"Infosys\"",
+                          "duration": 64
+                        },
+                        {
+                          "title": "Then the card for \"Infosys\" shows \"Leaning: Hold\"",
+                          "duration": 12
+                        },
+                        {
+                          "title": "And the AI is asked with web search about \"bought at Rs 1500\"",
+                          "duration": 15
+                        }
+                      ],
+                      "startTime": "2026-12-30T11:57:26.399Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "413cd75fab341fca7b33-83a8a14abbe0288716f0",
+              "file": "features/stocks.feature.spec.js",
+              "line": 37,
+              "column": 7
+            },
+            {
+              "title": "Remove needs a second tap",
+              "ok": true,
+              "tags": [
+                "stocks",
+                "TC20"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "android-chrome",
+                  "projectName": "android-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 762,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "When I add the stock \"Infosys\" bought at \"1500\" for \"3 years\"",
+                          "duration": 161
+                        },
+                        {
+                          "title": "And I tap remove on \"Infosys\"",
+                          "duration": 56
+                        },
+                        {
+                          "title": "Then 1 stocks are listed",
+                          "duration": 11
+                        },
+                        {
+                          "title": "And I see \"Tap again to remove\"",
+                          "duration": 15
+                        },
+                        {
+                          "title": "When I tap remove on \"Infosys\"",
+                          "duration": 59
+                        },
+                        {
+                          "title": "Then 0 stocks are listed",
+                          "duration": 9
+                        }
+                      ],
+                      "startTime": "2026-12-30T11:57:27.033Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "413cd75fab341fca7b33-c72717c42e98ee97b0a1",
+              "file": "features/stocks.feature.spec.js",
+              "line": 45,
+              "column": 7
+            },
+            {
+              "title": "HTML in a company name is shown as plain text",
+              "ok": true,
+              "tags": [
+                "stocks",
+                "TC21",
+                "security"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "android-chrome",
+                  "projectName": "android-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 677,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "When I add the stock \"<img src=x>\" bought at \"10\" for \"\"",
+                          "duration": 141
+                        },
+                        {
+                          "title": "Then I see \"<img src=x>\"",
+                          "duration": 25
+                        },
+                        {
+                          "title": "And no element is created from the answer",
+                          "duration": 8
+                        }
+                      ],
+                      "startTime": "2026-12-30T11:57:27.196Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "413cd75fab341fca7b33-4c1d257e12e4106d3b8d",
+              "file": "features/stocks.feature.spec.js",
+              "line": 54,
+              "column": 7
+            },
+            {
+              "title": "A negative buy price is rejected",
+              "ok": true,
+              "tags": [
+                "stocks",
+                "TC22",
+                "negative",
+                "fail"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "location": {
+                        "file": "E:\\Ram V\\Market Buddy\\Market_Buddy_Automation\\market-buddy-tests\\.features-gen\\features\\stocks.feature.spec.js",
+                        "line": 61,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "android-chrome",
+                  "projectName": "android-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 5617,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#list .card')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('#list .card') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#list .card')\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#list .card')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('#list .card') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#list .card')\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n    at Object.<anonymous> (E:\\Ram V\\Market Buddy\\Market_Buddy_Automation\\market-buddy-tests\\steps\\stocks.steps.js:14:32)\n    at E:\\Ram V\\Market Buddy\\Market_Buddy_Automation\\market-buddy-tests\\.features-gen\\features\\stocks.feature.spec.js:63:5",
+                        "location": {
+                          "file": "E:\\Ram V\\Market Buddy\\Market_Buddy_Automation\\market-buddy-tests\\steps\\stocks.steps.js",
+                          "column": 32,
+                          "line": 14
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m..\\steps\\stocks.steps.js:14\n\n\u001b[0m \u001b[90m 12 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 13 |\u001b[39m \u001b[33mThen\u001b[39m(\u001b[32m'{int} stocks are listed'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ app }\u001b[33m,\u001b[39m count) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 14 |\u001b[39m   \u001b[36mawait\u001b[39m expect(app\u001b[33m.\u001b[39mstockCards)\u001b[33m.\u001b[39mtoHaveCount(count)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 15 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 16 |\u001b[39m \u001b[33mThen\u001b[39m(\u001b[32m'the card for {string} shows {string}'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ app }\u001b[33m,\u001b[39m name\u001b[33m,\u001b[39m text) \u001b[33m=>\u001b[39m {\n \u001b[90m 17 |\u001b[39m   \u001b[36mawait\u001b[39m expect(app\u001b[33m.\u001b[39mcard(name))\u001b[33m.\u001b[39mtoContainText(text)\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "E:\\Ram V\\Market Buddy\\Market_Buddy_Automation\\market-buddy-tests\\steps\\stocks.steps.js",
+                            "column": 32,
+                            "line": 14
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#list .card')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('#list .card') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#list .card')\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n\n   at ..\\steps\\stocks.steps.js:14\n\n  12 | });\n  13 | Then('{int} stocks are listed', async ({ app }, count) => {\n> 14 |   await expect(app.stockCards).toHaveCount(count);\n     |                                ^\n  15 | });\n  16 | Then('the card for {string} shows {string}', async ({ app }, name, text) => {\n  17 |   await expect(app.card(name)).toContainText(text);\n    at Object.<anonymous> (E:\\Ram V\\Market Buddy\\Market_Buddy_Automation\\market-buddy-tests\\steps\\stocks.steps.js:14:32)\n    at E:\\Ram V\\Market Buddy\\Market_Buddy_Automation\\market-buddy-tests\\.features-gen\\features\\stocks.feature.spec.js:63:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "When I add the stock \"Wipro\" bought at \"-5\" for \"\"",
+                          "duration": 143
+                        },
+                        {
+                          "title": "Then 0 stocks are listed",
+                          "duration": 5026,
+                          "error": {
+                            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#list .card')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('#list .card') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#list .card')\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n",
+                            "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#list .card')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('#list .card') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#list .card')\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n    at Object.<anonymous> (E:\\Ram V\\Market Buddy\\Market_Buddy_Automation\\market-buddy-tests\\steps\\stocks.steps.js:14:32)\n    at E:\\Ram V\\Market Buddy\\Market_Buddy_Automation\\market-buddy-tests\\.features-gen\\features\\stocks.feature.spec.js:63:5",
+                            "location": {
+                              "file": "E:\\Ram V\\Market Buddy\\Market_Buddy_Automation\\market-buddy-tests\\steps\\stocks.steps.js",
+                              "column": 32,
+                              "line": 14
+                            },
+                            "snippet": "\u001b[90m   at \u001b[39m..\\steps\\stocks.steps.js:14\n\n\u001b[0m \u001b[90m 12 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 13 |\u001b[39m \u001b[33mThen\u001b[39m(\u001b[32m'{int} stocks are listed'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ app }\u001b[33m,\u001b[39m count) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 14 |\u001b[39m   \u001b[36mawait\u001b[39m expect(app\u001b[33m.\u001b[39mstockCards)\u001b[33m.\u001b[39mtoHaveCount(count)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 15 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 16 |\u001b[39m \u001b[33mThen\u001b[39m(\u001b[32m'the card for {string} shows {string}'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ app }\u001b[33m,\u001b[39m name\u001b[33m,\u001b[39m text) \u001b[33m=>\u001b[39m {\n \u001b[90m 17 |\u001b[39m   \u001b[36mawait\u001b[39m expect(app\u001b[33m.\u001b[39mcard(name))\u001b[33m.\u001b[39mtoContainText(text)\u001b[33m;\u001b[39m\u001b[0m"
+                          }
+                        }
+                      ],
+                      "startTime": "2026-12-30T11:57:27.817Z",
+                      "annotations": [
+                        {
+                          "type": "fail",
+                          "location": {
+                            "file": "E:\\Ram V\\Market Buddy\\Market_Buddy_Automation\\market-buddy-tests\\.features-gen\\features\\stocks.feature.spec.js",
+                            "line": 61,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "E:\\Ram V\\Market Buddy\\Market_Buddy_Automation\\market-buddy-tests\\test-results\\features-stocks.feature-My-b57b4-ative-buy-price-is-rejected-android-chrome\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "E:\\Ram V\\Market Buddy\\Market_Buddy_Automation\\market-buddy-tests\\steps\\stocks.steps.js",
+                        "column": 32,
+                        "line": 14
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "413cd75fab341fca7b33-d9c0edd717460c6438f7",
+              "file": "features/stocks.feature.spec.js",
+              "line": 60,
+              "column": 7
+            },
+            {
+              "title": "Analysis still appears when another stock is added while loading",
+              "ok": true,
+              "tags": [
+                "stocks",
+                "TC23",
+                "fail"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "location": {
+                        "file": "E:\\Ram V\\Market Buddy\\Market_Buddy_Automation\\market-buddy-tests\\.features-gen\\features\\stocks.feature.spec.js",
+                        "line": 67,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "android-chrome",
+                  "projectName": "android-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5868,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#list .card').filter({ has: getByText('Infosys', { exact: true }) })\nExpected substring: \u001b[32m\"Leaning: Sell\"\u001b[39m\nReceived string:    \u001b[31m\"InfosysBought at ₹1500 · Horizon: not setHold or sell?Remove\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#list .card').filter({ has: getByText('Infosys', { exact: true }) }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#list .card').filter({ has: getByText('Infosys', { exact: true }) })\u001b[22m\n\u001b[2m    14 × locator resolved to <div class=\"card\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"InfosysBought at ₹1500 · Horizon: not setHold or sell?Remove\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#list .card').filter({ has: getByText('Infosys', { exact: true }) })\nExpected substring: \u001b[32m\"Leaning: Sell\"\u001b[39m\nReceived string:    \u001b[31m\"InfosysBought at ₹1500 · Horizon: not setHold or sell?Remove\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#list .card').filter({ has: getByText('Infosys', { exact: true }) }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#list .card').filter({ has: getByText('Infosys', { exact: true }) })\u001b[22m\n\u001b[2m    14 × locator resolved to <div class=\"card\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"InfosysBought at ₹1500 · Horizon: not setHold or sell?Remove\"\u001b[22m\n\n    at Object.<anonymous> (E:\\Ram V\\Market Buddy\\Market_Buddy_Automation\\market-buddy-tests\\steps\\stocks.steps.js:17:32)\n    at E:\\Ram V\\Market Buddy\\Market_Buddy_Automation\\market-buddy-tests\\.features-gen\\features\\stocks.feature.spec.js:74:5",
+                        "location": {
+                          "file": "E:\\Ram V\\Market Buddy\\Market_Buddy_Automation\\market-buddy-tests\\steps\\stocks.steps.js",
+                          "column": 32,
+                          "line": 17
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m..\\steps\\stocks.steps.js:17\n\n\u001b[0m \u001b[90m 15 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 16 |\u001b[39m \u001b[33mThen\u001b[39m(\u001b[32m'the card for {string} shows {string}'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ app }\u001b[33m,\u001b[39m name\u001b[33m,\u001b[39m text) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 17 |\u001b[39m   \u001b[36mawait\u001b[39m expect(app\u001b[33m.\u001b[39mcard(name))\u001b[33m.\u001b[39mtoContainText(text)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 18 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 19 |\u001b[39m \u001b[33mThen\u001b[39m(\u001b[32m'the stock form is empty'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ app }) \u001b[33m=>\u001b[39m {\n \u001b[90m 20 |\u001b[39m   \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m field \u001b[36mof\u001b[39m [app\u001b[33m.\u001b[39mstockName\u001b[33m,\u001b[39m app\u001b[33m.\u001b[39mbuyPrice\u001b[33m,\u001b[39m app\u001b[33m.\u001b[39mhorizon]) \u001b[36mawait\u001b[39m expect(field)\u001b[33m.\u001b[39mtoHaveValue(\u001b[32m''\u001b[39m)\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "E:\\Ram V\\Market Buddy\\Market_Buddy_Automation\\market-buddy-tests\\steps\\stocks.steps.js",
+                            "column": 32,
+                            "line": 17
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#list .card').filter({ has: getByText('Infosys', { exact: true }) })\nExpected substring: \u001b[32m\"Leaning: Sell\"\u001b[39m\nReceived string:    \u001b[31m\"InfosysBought at ₹1500 · Horizon: not setHold or sell?Remove\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#list .card').filter({ has: getByText('Infosys', { exact: true }) }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#list .card').filter({ has: getByText('Infosys', { exact: true }) })\u001b[22m\n\u001b[2m    14 × locator resolved to <div class=\"card\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"InfosysBought at ₹1500 · Horizon: not setHold or sell?Remove\"\u001b[22m\n\n\n   at ..\\steps\\stocks.steps.js:17\n\n  15 | });\n  16 | Then('the card for {string} shows {string}', async ({ app }, name, text) => {\n> 17 |   await expect(app.card(name)).toContainText(text);\n     |                                ^\n  18 | });\n  19 | Then('the stock form is empty', async ({ app }) => {\n  20 |   for (const field of [app.stockName, app.buyPrice, app.horizon]) await expect(field).toHaveValue('');\n    at Object.<anonymous> (E:\\Ram V\\Market Buddy\\Market_Buddy_Automation\\market-buddy-tests\\steps\\stocks.steps.js:17:32)\n    at E:\\Ram V\\Market Buddy\\Market_Buddy_Automation\\market-buddy-tests\\.features-gen\\features\\stocks.feature.spec.js:74:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Given the AI response is delayed",
+                          "duration": 12
+                        },
+                        {
+                          "title": "And the AI will answer \"Leaning: Sell\"",
+                          "duration": 8
+                        },
+                        {
+                          "title": "When I add the stock \"Infosys\" bought at \"1500\" for \"\"",
+                          "duration": 115
+                        },
+                        {
+                          "title": "And I ask hold or sell for \"Infosys\"",
+                          "duration": 62
+                        },
+                        {
+                          "title": "And I add the stock \"TCS\" bought at \"3000\" for \"\"",
+                          "duration": 95
+                        },
+                        {
+                          "title": "And the delayed response arrives",
+                          "duration": 39
+                        },
+                        {
+                          "title": "Then the card for \"Infosys\" shows \"Leaning: Sell\"",
+                          "duration": 5043,
+                          "error": {
+                            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#list .card').filter({ has: getByText('Infosys', { exact: true }) })\nExpected substring: \u001b[32m\"Leaning: Sell\"\u001b[39m\nReceived string:    \u001b[31m\"InfosysBought at ₹1500 · Horizon: not setHold or sell?Remove\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#list .card').filter({ has: getByText('Infosys', { exact: true }) }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#list .card').filter({ has: getByText('Infosys', { exact: true }) })\u001b[22m\n\u001b[2m    14 × locator resolved to <div class=\"card\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"InfosysBought at ₹1500 · Horizon: not setHold or sell?Remove\"\u001b[22m\n",
+                            "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#list .card').filter({ has: getByText('Infosys', { exact: true }) })\nExpected substring: \u001b[32m\"Leaning: Sell\"\u001b[39m\nReceived string:    \u001b[31m\"InfosysBought at ₹1500 · Horizon: not setHold or sell?Remove\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#list .card').filter({ has: getByText('Infosys', { exact: true }) }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#list .card').filter({ has: getByText('Infosys', { exact: true }) })\u001b[22m\n\u001b[2m    14 × locator resolved to <div class=\"card\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"InfosysBought at ₹1500 · Horizon: not setHold or sell?Remove\"\u001b[22m\n\n    at Object.<anonymous> (E:\\Ram V\\Market Buddy\\Market_Buddy_Automation\\market-buddy-tests\\steps\\stocks.steps.js:17:32)\n    at E:\\Ram V\\Market Buddy\\Market_Buddy_Automation\\market-buddy-tests\\.features-gen\\features\\stocks.feature.spec.js:74:5",
+                            "location": {
+                              "file": "E:\\Ram V\\Market Buddy\\Market_Buddy_Automation\\market-buddy-tests\\steps\\stocks.steps.js",
+                              "column": 32,
+                              "line": 17
+                            },
+                            "snippet": "\u001b[90m   at \u001b[39m..\\steps\\stocks.steps.js:17\n\n\u001b[0m \u001b[90m 15 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 16 |\u001b[39m \u001b[33mThen\u001b[39m(\u001b[32m'the card for {string} shows {string}'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ app }\u001b[33m,\u001b[39m name\u001b[33m,\u001b[39m text) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 17 |\u001b[39m   \u001b[36mawait\u001b[39m expect(app\u001b[33m.\u001b[39mcard(name))\u001b[33m.\u001b[39mtoContainText(text)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 18 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 19 |\u001b[39m \u001b[33mThen\u001b[39m(\u001b[32m'the stock form is empty'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ app }) \u001b[33m=>\u001b[39m {\n \u001b[90m 20 |\u001b[39m   \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m field \u001b[36mof\u001b[39m [app\u001b[33m.\u001b[39mstockName\u001b[33m,\u001b[39m app\u001b[33m.\u001b[39mbuyPrice\u001b[33m,\u001b[39m app\u001b[33m.\u001b[39mhorizon]) \u001b[36mawait\u001b[39m expect(field)\u001b[33m.\u001b[39mtoHaveValue(\u001b[32m''\u001b[39m)\u001b[33m;\u001b[39m\u001b[0m"
+                          }
+                        }
+                      ],
+                      "startTime": "2026-12-30T11:57:27.899Z",
+                      "annotations": [
+                        {
+                          "type": "fail",
+                          "location": {
+                            "file": "E:\\Ram V\\Market Buddy\\Market_Buddy_Automation\\market-buddy-tests\\.features-gen\\features\\stocks.feature.spec.js",
+                            "line": 67,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "E:\\Ram V\\Market Buddy\\Market_Buddy_Automation\\market-buddy-tests\\test-results\\features-stocks.feature-My-432c8-tock-is-added-while-loading-android-chrome\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "E:\\Ram V\\Market Buddy\\Market_Buddy_Automation\\market-buddy-tests\\steps\\stocks.steps.js",
+                        "column": 32,
+                        "line": 17
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "413cd75fab341fca7b33-6dab5441381e9ba0821b",
+              "file": "features/stocks.feature.spec.js",
+              "line": 66,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-30T11:57:15.418Z",
+    "duration": 19122.749,
+    "expected": 30,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

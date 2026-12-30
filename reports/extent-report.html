@@ -1,0 +1,1751 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Market Buddy · Extent Report</title>
+  <style>
+    :root{font-family:Arial,Helvetica,sans-serif;color:#263238;background:#f4f6f8}
+    *{box-sizing:border-box}body{margin:0}.topbar{background:#263238;color:#fff;padding:18px 5%;font-size:20px;font-weight:600}
+    main{max-width:1200px;margin:28px auto;padding:0 20px}.heading{display:flex;justify-content:space-between;align-items:end;gap:12px}
+    h1{font-size:24px;margin:0 0 6px}.muted,.test-meta{color:#718096;font-size:13px}.summary{display:grid;grid-template-columns:repeat(6,minmax(110px,1fr));gap:12px;margin:22px 0}
+    .metric,.results{background:#fff;border-radius:6px;box-shadow:0 1px 4px #172b4d18}.metric{padding:16px}.metric strong{display:block;font-size:26px;margin-top:8px}
+    .metric-link{width:100%;border:0;text-align:left;color:inherit;font:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s}.metric-link:hover{transform:translateY(-2px);box-shadow:0 4px 12px #172b4d24}.metric-link:focus-visible,.case-link:focus-visible{outline:2px solid #2878c7;outline-offset:2px}
+    .overview{display:flex;align-items:center;gap:24px;background:#fff;border-radius:6px;padding:18px 22px;box-shadow:0 1px 4px #172b4d18;margin:18px 0 22px}
+    .donut{width:142px;height:142px;flex:none;border-radius:50%;display:grid;place-items:center}
+    .donut-center{width:96px;height:96px;border-radius:50%;background:#fff;display:grid;place-content:center;text-align:center;font-size:25px;font-weight:bold}
+    .donut-center span{display:block;font-size:11px;font-weight:normal;color:#718096}
+    .legend{display:flex;flex-wrap:wrap;gap:12px 20px}.legend-item{font-size:13px;color:#52606d}.legend-item strong{margin-left:5px}
+    .legend-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+    .expected-cases{background:#fff9eb;border:1px solid #f1d99f;border-radius:6px;padding:14px 18px;margin:18px 0}.expected-cases h2{font-size:15px;margin:0 0 10px;color:#805b09}.case-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}.case-link{display:flex;flex-direction:column;gap:5px;background:white;border:1px solid #f1e6c9;border-radius:4px;padding:10px;color:#34495e;text-decoration:none}.case-link:hover{border-color:#d5a83b;background:#fffdf7}.case-link span{font-size:12px;color:#718096}
+    .controls{display:flex;gap:10px;margin-bottom:12px}.controls input{flex:1;padding:10px;border:1px solid #d5dce3;border-radius:4px}
+    .filters button{border:0;border-radius:4px;background:#e8edf2;padding:9px 12px;cursor:pointer;margin-right:4px}.filters button.active{background:#263238;color:white}
+    .test-card{border-bottom:1px solid #edf0f2;padding:14px 18px;border-left:4px solid transparent}.test-card[data-status="passed"]{border-left-color:#2f9e61}.test-card[data-status="expected"]{border-left-color:#e8ad41}.test-card[data-status="failed"],.test-card[data-status="timedOut"],.test-card[data-status="interrupted"]{border-left-color:#db5757}.test-heading{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;text-align:left;cursor:pointer;padding:0;color:inherit}
+    .test-name{font-weight:600;flex:1}.duration{font-variant-numeric:tabular-nums;color:#718096}.status{font-size:11px;text-transform:uppercase;font-weight:bold;min-width:76px}
+    .passed{color:#16803c}.failed,.timedOut,.interrupted{color:#c0392b}.skipped,.expected{color:#a87900}.flaky{color:#7b61a8}.test-meta{margin:8px 0 0 88px}
+    .test-details{margin:12px 0 0 88px}.test-details pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff2f0;padding:12px;border-left:3px solid #d9534f}
+    .scenario-details{background:#f8fafb;border:1px solid #e8edf1;border-radius:5px;padding:10px 12px;margin-bottom:12px}.scenario-details summary{cursor:pointer;font-weight:600;color:#34495e}
+    .step-list{list-style:none;padding-left:17px;margin:8px 0}.step{position:relative;padding:7px 8px 7px 24px;border-left:1px solid #dbe2e8;font-size:13px}.step-icon{position:absolute;left:-9px;top:7px;background:#f8fafb;border-radius:50%;color:#16803c}.step.failed>.step-icon{color:#c0392b}
+    .step-title{overflow-wrap:anywhere}.step-duration{float:right;color:#718096;font-variant-numeric:tabular-nums;margin-left:12px}
+    .step>.step-list{margin-bottom:0}.step pre{margin:8px 0}
+    .attachment{display:inline-block;background:#edf2f7;border-radius:3px;padding:5px 8px;margin:4px;font-size:12px}
+    @media(max-width:800px){.summary{grid-template-columns:repeat(2,1fr)}.heading{align-items:start;flex-direction:column}.test-meta,.test-details{margin-left:0}.overview{align-items:start;flex-direction:column}.filters{display:flex;flex-wrap:wrap}}
+  </style>
+</head>
+<body>
+  <header class="topbar">ExtentReports <span style="font-weight:400">/ Market Buddy Playwright</span></header>
+  <main>
+    <div class="heading"><div><h1>Test Execution Report</h1><div class="muted">30/12/2026, 17:27:15 – 30/12/2026, 17:27:35</div></div><div class="muted">30 tests discovered</div></div>
+    <section class="summary">
+      <button class="metric metric-link" type="button" data-filter="all" data-jump-to-first>Total<strong>30</strong></button>
+      <button class="metric metric-link" type="button" data-filter="passed" data-jump-to-first>Passed<strong class="passed">28</strong></button>
+      <button class="metric metric-link" type="button" data-filter="expected" data-jump-to-first>Expected fail<strong class="expected">2</strong></button>
+      <button class="metric metric-link" type="button" data-filter="failed" data-jump-to-first>Failed<strong class="failed">0</strong></button>
+      <button class="metric metric-link" type="button" data-filter="skipped" data-jump-to-first>Skipped<strong class="skipped">0</strong></button>
+      <button class="metric metric-link" type="button" data-filter="flaky" data-jump-to-first>Flaky<strong class="flaky">0</strong></button>
+    </section>
+    <section class="expected-cases"><h2>Expected failure cases</h2><div class="case-links"><a class="case-link" href="#scenario-28" data-case-target="28">
+        <strong>A negative buy price is rejected</strong><span>features\stocks.feature:60</span>
+      </a><a class="case-link" href="#scenario-29" data-case-target="29">
+        <strong>Analysis still appears when another stock is added while loading</strong><span>features\stocks.feature:66</span>
+      </a></div></section>
+    <section class="overview" aria-label="Scenario result chart">
+      <div class="donut" style="background:conic-gradient(#2f9e61 0% 93.33333333333333%, #e8ad41 93.33333333333333% 100%, #db5757 100% 100%, #a4adb8 100% 100%, #7b61a8 100% 100%)">
+        <div class="donut-center">30<span>scenarios</span></div>
+      </div>
+      <div class="legend">
+        <span class="legend-item"><i class="legend-dot" style="background:#2f9e61"></i>Passed<strong>28</strong></span>
+        <span class="legend-item"><i class="legend-dot" style="background:#e8ad41"></i>Expected fail<strong>2</strong></span>
+        <span class="legend-item"><i class="legend-dot" style="background:#db5757"></i>Failed<strong>0</strong></span>
+        <span class="legend-item"><i class="legend-dot" style="background:#a4adb8"></i>Skipped<strong>0</strong></span>
+        <span class="legend-item"><i class="legend-dot" style="background:#7b61a8"></i>Flaky<strong>0</strong></span>
+      </div>
+    </section>
+    <div class="controls"><input id="search" type="search" placeholder="Search tests"><div class="filters">
+      <button class="active" data-filter="all">All</button><button data-filter="passed">Passed</button><button data-filter="expected">Expected fail</button><button data-filter="failed">Failed</button><button data-filter="skipped">Skipped</button><button data-filter="flaky">Flaky</button>
+    </div></div>
+    <section class="results" id="scenario-results"><article class="test-card" id="scenario-0" data-status="passed">
+        <button class="test-heading" type="button" aria-expanded="false" aria-controls="details-0">
+          <span class="status passed">passed</span>
+          <span class="test-name">Get today&#39;s briefing</span>
+          <span class="duration">0.82s</span>
+        </button>
+        <div class="test-meta">android-chrome › Daily briefing · features\briefing.feature:10 · 6 steps</div>
+        <div class="test-details" id="details-0" hidden>
+          <details class="scenario-details">
+            <summary>Scenario execution · 6 steps</summary>
+            <ol class="step-list">
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given I open Market Buddy</span>
+      <span class="step-duration">0.13s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given the AI will answer &quot;Sensex closed higher&quot;</span>
+      <span class="step-duration">0.02s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When I tap &quot;Get today&#39;s briefing&quot;</span>
+      <span class="step-duration">0.13s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Then I see &quot;Sensex closed higher&quot;</span>
+      <span class="step-duration">0.03s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And I see &quot;Fetched&quot;</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And the AI is asked with web search about &quot;daily briefing&quot;</span>
+      <span class="step-duration">0.03s</span>
+      
+      
+    </li></ol>
+          </details>
+          <p>No error details.</p>
+          
+          
+        </div>
+      </article>
+<article class="test-card" id="scenario-1" data-status="passed">
+        <button class="test-heading" type="button" aria-expanded="false" aria-controls="details-1">
+          <span class="status passed">passed</span>
+          <span class="test-name">Button is locked while loading</span>
+          <span class="duration">0.94s</span>
+        </button>
+        <div class="test-meta">android-chrome › Daily briefing · features\briefing.feature:18 · 7 steps</div>
+        <div class="test-details" id="details-1" hidden>
+          <details class="scenario-details">
+            <summary>Scenario execution · 7 steps</summary>
+            <ol class="step-list">
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given I open Market Buddy</span>
+      <span class="step-duration">0.17s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given the AI response is delayed</span>
+      <span class="step-duration">0.02s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When I tap &quot;Get today&#39;s briefing&quot;</span>
+      <span class="step-duration">0.12s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Then I see &quot;Searching&quot;</span>
+      <span class="step-duration">0.03s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And the &quot;Get today&#39;s briefing&quot; button is disabled</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When the delayed response arrives</span>
+      <span class="step-duration">0.04s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Then the &quot;Get today&#39;s briefing&quot; button is enabled</span>
+      <span class="step-duration">0.02s</span>
+      
+      
+    </li></ol>
+          </details>
+          <p>No error details.</p>
+          
+          
+        </div>
+      </article>
+<article class="test-card" id="scenario-2" data-status="passed">
+        <button class="test-heading" type="button" aria-expanded="false" aria-controls="details-2">
+          <span class="status passed">passed</span>
+          <span class="test-name">Last briefing is kept after reload</span>
+          <span class="duration">0.62s</span>
+        </button>
+        <div class="test-meta">android-chrome › Daily briefing · features\briefing.feature:27 · 6 steps</div>
+        <div class="test-details" id="details-2" hidden>
+          <details class="scenario-details">
+            <summary>Scenario execution · 6 steps</summary>
+            <ol class="step-list">
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given I open Market Buddy</span>
+      <span class="step-duration">0.10s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given the AI will answer &quot;Saved briefing text&quot;</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When I tap &quot;Get today&#39;s briefing&quot;</span>
+      <span class="step-duration">0.11s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Then I see &quot;Saved briefing text&quot;</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When I reload the app</span>
+      <span class="step-duration">0.03s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Then I see &quot;Saved briefing text&quot;</span>
+      <span class="step-duration">0.04s</span>
+      
+      
+    </li></ol>
+          </details>
+          <p>No error details.</p>
+          
+          
+        </div>
+      </article>
+<article class="test-card" id="scenario-3" data-status="passed">
+        <button class="test-heading" type="button" aria-expanded="false" aria-controls="details-3">
+          <span class="status passed">passed</span>
+          <span class="test-name">Only web links are shown, five at most</span>
+          <span class="duration">0.60s</span>
+        </button>
+        <div class="test-meta">android-chrome › Daily briefing · features\briefing.feature:35 · 4 steps</div>
+        <div class="test-details" id="details-3" hidden>
+          <details class="scenario-details">
+            <summary>Scenario execution · 4 steps</summary>
+            <ol class="step-list">
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given I open Market Buddy</span>
+      <span class="step-duration">0.06s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given the AI will return these sources</span>
+      <span class="step-duration">0.02s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When I tap &quot;Get today&#39;s briefing&quot;</span>
+      <span class="step-duration">0.13s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Then 4 source links are shown</span>
+      <span class="step-duration">0.02s</span>
+      
+      
+    </li></ol>
+          </details>
+          <p>No error details.</p>
+          
+          
+        </div>
+      </article>
+<article class="test-card" id="scenario-4" data-status="passed">
+        <button class="test-heading" type="button" aria-expanded="false" aria-controls="details-4">
+          <span class="status passed">passed</span>
+          <span class="test-name">A cut short answer is labelled</span>
+          <span class="duration">0.59s</span>
+        </button>
+        <div class="test-meta">android-chrome › Daily briefing · features\briefing.feature:41 · 4 steps</div>
+        <div class="test-details" id="details-4" hidden>
+          <details class="scenario-details">
+            <summary>Scenario execution · 4 steps</summary>
+            <ol class="step-list">
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given I open Market Buddy</span>
+      <span class="step-duration">0.10s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given the AI answer is cut short</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When I tap &quot;Get today&#39;s briefing&quot;</span>
+      <span class="step-duration">0.15s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Then I see &quot;(cut short)&quot;</span>
+      <span class="step-duration">0.02s</span>
+      
+      
+    </li></ol>
+          </details>
+          <p>No error details.</p>
+          
+          
+        </div>
+      </article>
+<article class="test-card" id="scenario-5" data-status="passed">
+        <button class="test-heading" type="button" aria-expanded="false" aria-controls="details-5">
+          <span class="status passed">passed</span>
+          <span class="test-name">HTML in an answer is shown as plain text</span>
+          <span class="duration">0.63s</span>
+        </button>
+        <div class="test-meta">android-chrome › Daily briefing · features\briefing.feature:47 · 5 steps</div>
+        <div class="test-details" id="details-5" hidden>
+          <details class="scenario-details">
+            <summary>Scenario execution · 5 steps</summary>
+            <ol class="step-list">
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given I open Market Buddy</span>
+      <span class="step-duration">0.07s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given the AI will answer &quot;&lt;img src=x onerror=alert(1)&gt;&quot;</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When I tap &quot;Get today&#39;s briefing&quot;</span>
+      <span class="step-duration">0.11s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Then I see &quot;&lt;img src=x onerror=alert(1)&gt;&quot;</span>
+      <span class="step-duration">0.02s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And no element is created from the answer</span>
+      <span class="step-duration">0.03s</span>
+      
+      
+    </li></ol>
+          </details>
+          <p>No error details.</p>
+          
+          
+        </div>
+      </article>
+<article class="test-card" id="scenario-6" data-status="passed">
+        <button class="test-heading" type="button" aria-expanded="false" aria-controls="details-6">
+          <span class="status passed">passed</span>
+          <span class="test-name">Error is explained when the call fails with rate_limited</span>
+          <span class="duration">0.72s</span>
+        </button>
+        <div class="test-meta">android-chrome › Daily briefing › Error is explained when the call fails with &lt;code&gt; · features\briefing.feature:56 · 5 steps</div>
+        <div class="test-details" id="details-6" hidden>
+          <details class="scenario-details">
+            <summary>Scenario execution · 5 steps</summary>
+            <ol class="step-list">
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given I open Market Buddy</span>
+      <span class="step-duration">0.08s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given the AI will fail with &quot;rate_limited&quot;</span>
+      <span class="step-duration">0.04s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When I tap &quot;Get today&#39;s briefing&quot;</span>
+      <span class="step-duration">0.11s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Then I see &quot;You have hit your usage limit&quot;</span>
+      <span class="step-duration">0.02s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And the &quot;Get today&#39;s briefing&quot; button is enabled</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li></ol>
+          </details>
+          <p>No error details.</p>
+          
+          
+        </div>
+      </article>
+<article class="test-card" id="scenario-7" data-status="passed">
+        <button class="test-heading" type="button" aria-expanded="false" aria-controls="details-7">
+          <span class="status passed">passed</span>
+          <span class="test-name">Error is explained when the call fails with unknown</span>
+          <span class="duration">0.70s</span>
+        </button>
+        <div class="test-meta">android-chrome › Daily briefing › Error is explained when the call fails with &lt;code&gt; · features\briefing.feature:63 · 5 steps</div>
+        <div class="test-details" id="details-7" hidden>
+          <details class="scenario-details">
+            <summary>Scenario execution · 5 steps</summary>
+            <ol class="step-list">
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given I open Market Buddy</span>
+      <span class="step-duration">0.08s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given the AI will fail with &quot;unknown&quot;</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When I tap &quot;Get today&#39;s briefing&quot;</span>
+      <span class="step-duration">0.10s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Then I see &quot;Could not get an answer (unknown)&quot;</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And the &quot;Get today&#39;s briefing&quot; button is enabled</span>
+      <span class="step-duration">0.03s</span>
+      
+      
+    </li></ol>
+          </details>
+          <p>No error details.</p>
+          
+          
+        </div>
+      </article>
+<article class="test-card" id="scenario-8" data-status="passed">
+        <button class="test-heading" type="button" aria-expanded="false" aria-controls="details-8">
+          <span class="status passed">passed</span>
+          <span class="test-name">Web search is unavailable</span>
+          <span class="duration">0.74s</span>
+        </button>
+        <div class="test-meta">android-chrome › Daily briefing · features\briefing.feature:78 · 5 steps</div>
+        <div class="test-details" id="details-8" hidden>
+          <details class="scenario-details">
+            <summary>Scenario execution · 5 steps</summary>
+            <ol class="step-list">
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given I open Market Buddy</span>
+      <span class="step-duration">0.13s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given web search is unavailable</span>
+      <span class="step-duration">0.02s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When I tap &quot;Get today&#39;s briefing&quot;</span>
+      <span class="step-duration">0.11s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Then I see &quot;Web search is not available&quot;</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And the AI is not called</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li></ol>
+          </details>
+          <p>No error details.</p>
+          
+          
+        </div>
+      </article>
+<article class="test-card" id="scenario-9" data-status="passed">
+        <button class="test-heading" type="button" aria-expanded="false" aria-controls="details-9">
+          <span class="status passed">passed</span>
+          <span class="test-name">AI is unavailable</span>
+          <span class="duration">0.83s</span>
+        </button>
+        <div class="test-meta">android-chrome › Daily briefing · features\briefing.feature:72 · 4 steps</div>
+        <div class="test-details" id="details-9" hidden>
+          <details class="scenario-details">
+            <summary>Scenario execution · 4 steps</summary>
+            <ol class="step-list">
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given I open Market Buddy</span>
+      <span class="step-duration">0.12s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given the AI is unavailable</span>
+      <span class="step-duration">0.08s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When I tap &quot;Get today&#39;s briefing&quot;</span>
+      <span class="step-duration">0.13s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Then I see &quot;Open this inside Claude while signed in&quot;</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li></ol>
+          </details>
+          <p>No error details.</p>
+          
+          
+        </div>
+      </article>
+<article class="test-card" id="scenario-10" data-status="passed">
+        <button class="test-heading" type="button" aria-expanded="false" aria-controls="details-10">
+          <span class="status passed">passed</span>
+          <span class="test-name">Ask a question</span>
+          <span class="duration">0.96s</span>
+        </button>
+        <div class="test-meta">android-chrome › Ask a question · features\chat.feature:11 · 6 steps</div>
+        <div class="test-details" id="details-10" hidden>
+          <details class="scenario-details">
+            <summary>Scenario execution · 6 steps</summary>
+            <ol class="step-list">
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given I open Market Buddy</span>
+      <span class="step-duration">0.08s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And I go to the &quot;Ask&quot; tab</span>
+      <span class="step-duration">0.08s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given the AI will answer &quot;Gold rose on a weak dollar&quot;</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When I ask the question &quot;Why did gold rise?&quot;</span>
+      <span class="step-duration">0.11s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Then the chat shows &quot;Why did gold rise?&quot;</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And the chat shows &quot;Gold rose on a weak dollar&quot;</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li></ol>
+          </details>
+          <p>No error details.</p>
+          
+          
+        </div>
+      </article>
+<article class="test-card" id="scenario-11" data-status="passed">
+        <button class="test-heading" type="button" aria-expanded="false" aria-controls="details-11">
+          <span class="status passed">passed</span>
+          <span class="test-name">A follow-up includes the earlier question</span>
+          <span class="duration">1.09s</span>
+        </button>
+        <div class="test-meta">android-chrome › Ask a question · features\chat.feature:18 · 7 steps</div>
+        <div class="test-details" id="details-11" hidden>
+          <details class="scenario-details">
+            <summary>Scenario execution · 7 steps</summary>
+            <ol class="step-list">
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given I open Market Buddy</span>
+      <span class="step-duration">0.07s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And I go to the &quot;Ask&quot; tab</span>
+      <span class="step-duration">0.09s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given the AI will answer &quot;First answer&quot;</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When I ask the question &quot;First question&quot;</span>
+      <span class="step-duration">0.11s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Then the chat shows &quot;First answer&quot;</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When I ask the question &quot;Second question&quot;</span>
+      <span class="step-duration">0.07s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Then the AI is asked with web search about &quot;First question&quot;</span>
+      <span class="step-duration">0.05s</span>
+      
+      
+    </li></ol>
+          </details>
+          <p>No error details.</p>
+          
+          
+        </div>
+      </article>
+<article class="test-card" id="scenario-12" data-status="passed">
+        <button class="test-heading" type="button" aria-expanded="false" aria-controls="details-12">
+          <span class="status passed">passed</span>
+          <span class="test-name">A blank question is ignored</span>
+          <span class="duration">0.80s</span>
+        </button>
+        <div class="test-meta">android-chrome › Ask a question · features\chat.feature:26 · 5 steps</div>
+        <div class="test-details" id="details-12" hidden>
+          <details class="scenario-details">
+            <summary>Scenario execution · 5 steps</summary>
+            <ol class="step-list">
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given I open Market Buddy</span>
+      <span class="step-duration">0.08s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And I go to the &quot;Ask&quot; tab</span>
+      <span class="step-duration">0.10s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When I ask the question &quot;   &quot;</span>
+      <span class="step-duration">0.23s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Then the chat is empty</span>
+      <span class="step-duration">0.04s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And the AI is not called</span>
+      <span class="step-duration">0.02s</span>
+      
+      
+    </li></ol>
+          </details>
+          <p>No error details.</p>
+          
+          
+        </div>
+      </article>
+<article class="test-card" id="scenario-13" data-status="passed">
+        <button class="test-heading" type="button" aria-expanded="false" aria-controls="details-13">
+          <span class="status passed">passed</span>
+          <span class="test-name">The question is restored after a failure</span>
+          <span class="duration">0.86s</span>
+        </button>
+        <div class="test-meta">android-chrome › Ask a question · features\chat.feature:32 · 6 steps</div>
+        <div class="test-details" id="details-13" hidden>
+          <details class="scenario-details">
+            <summary>Scenario execution · 6 steps</summary>
+            <ol class="step-list">
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given I open Market Buddy</span>
+      <span class="step-duration">0.07s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And I go to the &quot;Ask&quot; tab</span>
+      <span class="step-duration">0.26s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given the AI will fail with &quot;unknown&quot;</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When I ask the question &quot;Is the market open?&quot;</span>
+      <span class="step-duration">0.13s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Then the chat shows &quot;Could not get an answer&quot;</span>
+      <span class="step-duration">0.03s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And the question box contains &quot;Is the market open?&quot;</span>
+      <span class="step-duration">0.03s</span>
+      
+      
+    </li></ol>
+          </details>
+          <p>No error details.</p>
+          
+          
+        </div>
+      </article>
+<article class="test-card" id="scenario-14" data-status="passed">
+        <button class="test-heading" type="button" aria-expanded="false" aria-controls="details-14">
+          <span class="status passed">passed</span>
+          <span class="test-name">Check the rate for a city</span>
+          <span class="duration">0.78s</span>
+        </button>
+        <div class="test-meta">android-chrome › Gold price · features\gold.feature:11 · 7 steps</div>
+        <div class="test-details" id="details-14" hidden>
+          <details class="scenario-details">
+            <summary>Scenario execution · 7 steps</summary>
+            <ol class="step-list">
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given I open Market Buddy</span>
+      <span class="step-duration">0.08s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And I go to the &quot;Gold&quot; tab</span>
+      <span class="step-duration">0.09s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given the AI will answer &quot;24K rate for Mumbai&quot;</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When I enter the city &quot;Mumbai&quot;</span>
+      <span class="step-duration">0.09s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And I tap &quot;Check gold rate&quot;</span>
+      <span class="step-duration">0.09s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Then I see &quot;24K rate for Mumbai&quot;</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And the AI is asked with web search about &quot;in Mumbai&quot;</span>
+      <span class="step-duration">0.04s</span>
+      
+      
+    </li></ol>
+          </details>
+          <p>No error details.</p>
+          
+          
+        </div>
+      </article>
+<article class="test-card" id="scenario-15" data-status="passed">
+        <button class="test-heading" type="button" aria-expanded="false" aria-controls="details-15">
+          <span class="status passed">passed</span>
+          <span class="test-name">India is used when no city is given</span>
+          <span class="duration">0.67s</span>
+        </button>
+        <div class="test-meta">android-chrome › Gold price · features\gold.feature:19 · 4 steps</div>
+        <div class="test-details" id="details-15" hidden>
+          <details class="scenario-details">
+            <summary>Scenario execution · 4 steps</summary>
+            <ol class="step-list">
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given I open Market Buddy</span>
+      <span class="step-duration">0.10s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And I go to the &quot;Gold&quot; tab</span>
+      <span class="step-duration">0.10s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When I tap &quot;Check gold rate&quot;</span>
+      <span class="step-duration">0.10s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Then the AI is asked with web search about &quot;in India&quot;</span>
+      <span class="step-duration">0.02s</span>
+      
+      
+    </li></ol>
+          </details>
+          <p>No error details.</p>
+          
+          
+        </div>
+      </article>
+<article class="test-card" id="scenario-16" data-status="passed">
+        <button class="test-heading" type="button" aria-expanded="false" aria-controls="details-16">
+          <span class="status passed">passed</span>
+          <span class="test-name">Today is the default screen</span>
+          <span class="duration">0.55s</span>
+        </button>
+        <div class="test-meta">android-chrome › Navigation · features\navigation.feature:10 · 3 steps</div>
+        <div class="test-details" id="details-16" hidden>
+          <details class="scenario-details">
+            <summary>Scenario execution · 3 steps</summary>
+            <ol class="step-list">
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given I open Market Buddy</span>
+      <span class="step-duration">0.08s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Then the &quot;Today&quot; screen is shown</span>
+      <span class="step-duration">0.14s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And I see &quot;not registered financial advice&quot;</span>
+      <span class="step-duration">0.02s</span>
+      
+      
+    </li></ol>
+          </details>
+          <p>No error details.</p>
+          
+          
+        </div>
+      </article>
+<article class="test-card" id="scenario-17" data-status="passed">
+        <button class="test-heading" type="button" aria-expanded="false" aria-controls="details-17">
+          <span class="status passed">passed</span>
+          <span class="test-name">City is remembered</span>
+          <span class="duration">0.75s</span>
+        </button>
+        <div class="test-meta">android-chrome › Gold price · features\gold.feature:24 · 6 steps</div>
+        <div class="test-details" id="details-17" hidden>
+          <details class="scenario-details">
+            <summary>Scenario execution · 6 steps</summary>
+            <ol class="step-list">
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given I open Market Buddy</span>
+      <span class="step-duration">0.07s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And I go to the &quot;Gold&quot; tab</span>
+      <span class="step-duration">0.10s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When I enter the city &quot;Pune&quot;</span>
+      <span class="step-duration">0.07s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And I reload the app</span>
+      <span class="step-duration">0.06s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And I go to the &quot;Gold&quot; tab</span>
+      <span class="step-duration">0.11s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Then the city field shows &quot;Pune&quot;</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li></ol>
+          </details>
+          <p>No error details.</p>
+          
+          
+        </div>
+      </article>
+<article class="test-card" id="scenario-18" data-status="passed">
+        <button class="test-heading" type="button" aria-expanded="false" aria-controls="details-18">
+          <span class="status passed">passed</span>
+          <span class="test-name">Switch to the My stocks screen</span>
+          <span class="duration">0.62s</span>
+        </button>
+        <div class="test-meta">android-chrome › Navigation › Switch to the &lt;tab&gt; screen · features\navigation.feature:22 · 3 steps</div>
+        <div class="test-details" id="details-18" hidden>
+          <details class="scenario-details">
+            <summary>Scenario execution · 3 steps</summary>
+            <ol class="step-list">
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given I open Market Buddy</span>
+      <span class="step-duration">0.08s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When I go to the &quot;My stocks&quot; tab</span>
+      <span class="step-duration">0.10s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Then the &quot;My stocks&quot; screen is shown</span>
+      <span class="step-duration">0.06s</span>
+      
+      
+    </li></ol>
+          </details>
+          <p>No error details.</p>
+          
+          
+        </div>
+      </article>
+<article class="test-card" id="scenario-19" data-status="passed">
+        <button class="test-heading" type="button" aria-expanded="false" aria-controls="details-19">
+          <span class="status passed">passed</span>
+          <span class="test-name">Switch to the Gold screen</span>
+          <span class="duration">0.75s</span>
+        </button>
+        <div class="test-meta">android-chrome › Navigation › Switch to the &lt;tab&gt; screen · features\navigation.feature:17 · 3 steps</div>
+        <div class="test-details" id="details-19" hidden>
+          <details class="scenario-details">
+            <summary>Scenario execution · 3 steps</summary>
+            <ol class="step-list">
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given I open Market Buddy</span>
+      <span class="step-duration">0.08s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When I go to the &quot;Gold&quot; tab</span>
+      <span class="step-duration">0.07s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Then the &quot;Gold&quot; screen is shown</span>
+      <span class="step-duration">0.07s</span>
+      
+      
+    </li></ol>
+          </details>
+          <p>No error details.</p>
+          
+          
+        </div>
+      </article>
+<article class="test-card" id="scenario-20" data-status="passed">
+        <button class="test-heading" type="button" aria-expanded="false" aria-controls="details-20">
+          <span class="status passed">passed</span>
+          <span class="test-name">Switch to the Ask screen</span>
+          <span class="duration">0.54s</span>
+        </button>
+        <div class="test-meta">android-chrome › Navigation › Switch to the &lt;tab&gt; screen · features\navigation.feature:27 · 3 steps</div>
+        <div class="test-details" id="details-20" hidden>
+          <details class="scenario-details">
+            <summary>Scenario execution · 3 steps</summary>
+            <ol class="step-list">
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given I open Market Buddy</span>
+      <span class="step-duration">0.08s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When I go to the &quot;Ask&quot; tab</span>
+      <span class="step-duration">0.08s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Then the &quot;Ask&quot; screen is shown</span>
+      <span class="step-duration">0.07s</span>
+      
+      
+    </li></ol>
+          </details>
+          <p>No error details.</p>
+          
+          
+        </div>
+      </article>
+<article class="test-card" id="scenario-21" data-status="passed">
+        <button class="test-heading" type="button" aria-expanded="false" aria-controls="details-21">
+          <span class="status passed">passed</span>
+          <span class="test-name">Add a stock</span>
+          <span class="duration">0.70s</span>
+        </button>
+        <div class="test-meta">android-chrome › My stocks · features\stocks.feature:11 · 6 steps</div>
+        <div class="test-details" id="details-21" hidden>
+          <details class="scenario-details">
+            <summary>Scenario execution · 6 steps</summary>
+            <ol class="step-list">
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given I open Market Buddy</span>
+      <span class="step-duration">0.07s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And I go to the &quot;My stocks&quot; tab</span>
+      <span class="step-duration">0.09s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When I add the stock &quot;Infosys&quot; bought at &quot;1500&quot; for &quot;3 years&quot;</span>
+      <span class="step-duration">0.14s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Then 1 stocks are listed</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And the card for &quot;Infosys&quot; shows &quot;Bought at ₹1500 · Horizon: 3 years&quot;</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And the stock form is empty</span>
+      <span class="step-duration">0.05s</span>
+      
+      
+    </li></ol>
+          </details>
+          <p>No error details.</p>
+          
+          
+        </div>
+      </article>
+<article class="test-card" id="scenario-22" data-status="passed">
+        <button class="test-heading" type="button" aria-expanded="false" aria-controls="details-22">
+          <span class="status passed">passed</span>
+          <span class="test-name">Only the company name is required</span>
+          <span class="duration">0.62s</span>
+        </button>
+        <div class="test-meta">android-chrome › My stocks · features\stocks.feature:18 · 4 steps</div>
+        <div class="test-details" id="details-22" hidden>
+          <details class="scenario-details">
+            <summary>Scenario execution · 4 steps</summary>
+            <ol class="step-list">
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given I open Market Buddy</span>
+      <span class="step-duration">0.09s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And I go to the &quot;My stocks&quot; tab</span>
+      <span class="step-duration">0.08s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When I add the stock &quot;TCS&quot; bought at &quot;&quot; for &quot;&quot;</span>
+      <span class="step-duration">0.13s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Then the card for &quot;TCS&quot; shows &quot;Bought at ₹? · Horizon: not set&quot;</span>
+      <span class="step-duration">0.02s</span>
+      
+      
+    </li></ol>
+          </details>
+          <p>No error details.</p>
+          
+          
+        </div>
+      </article>
+<article class="test-card" id="scenario-23" data-status="passed">
+        <button class="test-heading" type="button" aria-expanded="false" aria-controls="details-23">
+          <span class="status passed">passed</span>
+          <span class="test-name">A stock without a name is not added</span>
+          <span class="duration">0.54s</span>
+        </button>
+        <div class="test-meta">android-chrome › My stocks · features\stocks.feature:23 · 6 steps</div>
+        <div class="test-details" id="details-23" hidden>
+          <details class="scenario-details">
+            <summary>Scenario execution · 6 steps</summary>
+            <ol class="step-list">
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given I open Market Buddy</span>
+      <span class="step-duration">0.07s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And I go to the &quot;My stocks&quot; tab</span>
+      <span class="step-duration">0.09s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When I tap &quot;Add stock&quot;</span>
+      <span class="step-duration">0.03s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Then 0 stocks are listed</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And I see &quot;No stocks yet&quot;</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And the company name field has focus</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li></ol>
+          </details>
+          <p>No error details.</p>
+          
+          
+        </div>
+      </article>
+<article class="test-card" id="scenario-24" data-status="passed">
+        <button class="test-heading" type="button" aria-expanded="false" aria-controls="details-24">
+          <span class="status passed">passed</span>
+          <span class="test-name">Stocks are kept after reload</span>
+          <span class="duration">0.78s</span>
+        </button>
+        <div class="test-meta">android-chrome › My stocks · features\stocks.feature:30 · 6 steps</div>
+        <div class="test-details" id="details-24" hidden>
+          <details class="scenario-details">
+            <summary>Scenario execution · 6 steps</summary>
+            <ol class="step-list">
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given I open Market Buddy</span>
+      <span class="step-duration">0.07s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And I go to the &quot;My stocks&quot; tab</span>
+      <span class="step-duration">0.10s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When I add the stock &quot;Infosys&quot; bought at &quot;1500&quot; for &quot;3 years&quot;</span>
+      <span class="step-duration">0.14s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And I reload the app</span>
+      <span class="step-duration">0.04s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And I go to the &quot;My stocks&quot; tab</span>
+      <span class="step-duration">0.08s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Then 1 stocks are listed</span>
+      <span class="step-duration">0.03s</span>
+      
+      
+    </li></ol>
+          </details>
+          <p>No error details.</p>
+          
+          
+        </div>
+      </article>
+<article class="test-card" id="scenario-25" data-status="passed">
+        <button class="test-heading" type="button" aria-expanded="false" aria-controls="details-25">
+          <span class="status passed">passed</span>
+          <span class="test-name">Ask hold or sell</span>
+          <span class="duration">0.77s</span>
+        </button>
+        <div class="test-meta">android-chrome › My stocks · features\stocks.feature:37 · 7 steps</div>
+        <div class="test-details" id="details-25" hidden>
+          <details class="scenario-details">
+            <summary>Scenario execution · 7 steps</summary>
+            <ol class="step-list">
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given I open Market Buddy</span>
+      <span class="step-duration">0.09s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And I go to the &quot;My stocks&quot; tab</span>
+      <span class="step-duration">0.10s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given the AI will answer &quot;Leaning: Hold&quot;</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When I add the stock &quot;Infosys&quot; bought at &quot;1500&quot; for &quot;3 years&quot;</span>
+      <span class="step-duration">0.14s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And I ask hold or sell for &quot;Infosys&quot;</span>
+      <span class="step-duration">0.06s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Then the card for &quot;Infosys&quot; shows &quot;Leaning: Hold&quot;</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And the AI is asked with web search about &quot;bought at Rs 1500&quot;</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li></ol>
+          </details>
+          <p>No error details.</p>
+          
+          
+        </div>
+      </article>
+<article class="test-card" id="scenario-26" data-status="passed">
+        <button class="test-heading" type="button" aria-expanded="false" aria-controls="details-26">
+          <span class="status passed">passed</span>
+          <span class="test-name">Remove needs a second tap</span>
+          <span class="duration">0.76s</span>
+        </button>
+        <div class="test-meta">android-chrome › My stocks · features\stocks.feature:45 · 8 steps</div>
+        <div class="test-details" id="details-26" hidden>
+          <details class="scenario-details">
+            <summary>Scenario execution · 8 steps</summary>
+            <ol class="step-list">
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given I open Market Buddy</span>
+      <span class="step-duration">0.07s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And I go to the &quot;My stocks&quot; tab</span>
+      <span class="step-duration">0.09s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When I add the stock &quot;Infosys&quot; bought at &quot;1500&quot; for &quot;3 years&quot;</span>
+      <span class="step-duration">0.16s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And I tap remove on &quot;Infosys&quot;</span>
+      <span class="step-duration">0.06s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Then 1 stocks are listed</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And I see &quot;Tap again to remove&quot;</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When I tap remove on &quot;Infosys&quot;</span>
+      <span class="step-duration">0.06s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Then 0 stocks are listed</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li></ol>
+          </details>
+          <p>No error details.</p>
+          
+          
+        </div>
+      </article>
+<article class="test-card" id="scenario-27" data-status="passed">
+        <button class="test-heading" type="button" aria-expanded="false" aria-controls="details-27">
+          <span class="status passed">passed</span>
+          <span class="test-name">HTML in a company name is shown as plain text</span>
+          <span class="duration">0.68s</span>
+        </button>
+        <div class="test-meta">android-chrome › My stocks · features\stocks.feature:54 · 5 steps</div>
+        <div class="test-details" id="details-27" hidden>
+          <details class="scenario-details">
+            <summary>Scenario execution · 5 steps</summary>
+            <ol class="step-list">
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given I open Market Buddy</span>
+      <span class="step-duration">0.09s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And I go to the &quot;My stocks&quot; tab</span>
+      <span class="step-duration">0.09s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When I add the stock &quot;&lt;img src=x&gt;&quot; bought at &quot;10&quot; for &quot;&quot;</span>
+      <span class="step-duration">0.14s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Then I see &quot;&lt;img src=x&gt;&quot;</span>
+      <span class="step-duration">0.03s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And no element is created from the answer</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li></ol>
+          </details>
+          <p>No error details.</p>
+          
+          
+        </div>
+      </article>
+<article class="test-card" id="scenario-28" data-status="expected">
+        <button class="test-heading" type="button" aria-expanded="false" aria-controls="details-28">
+          <span class="status expected">expected fail</span>
+          <span class="test-name">A negative buy price is rejected</span>
+          <span class="duration">5.62s</span>
+        </button>
+        <div class="test-meta">android-chrome › My stocks · features\stocks.feature:60 · 4 steps · fail</div>
+        <div class="test-details" id="details-28" hidden>
+          <details class="scenario-details" open>
+            <summary>Scenario execution · 4 steps</summary>
+            <ol class="step-list">
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given I open Market Buddy</span>
+      <span class="step-duration">0.06s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And I go to the &quot;My stocks&quot; tab</span>
+      <span class="step-duration">0.09s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When I add the stock &quot;Wipro&quot; bought at &quot;-5&quot; for &quot;&quot;</span>
+      <span class="step-duration">0.14s</span>
+      
+      
+    </li>
+    <li class="step failed">
+      <span class="step-icon">!</span>
+      <span class="step-title">Then 0 stocks are listed</span>
+      <span class="step-duration">5.03s</span>
+      <pre>Error: expect(locator).toHaveCount(expected) failed
+
+Locator:  locator(&#39;#list .card&#39;)
+Expected: 0
+Received: 1
+Timeout:  5000ms
+
+Call log:
+  - Expect &quot;toHaveCount&quot; locator(&#39;#list .card&#39;) with timeout 5000ms
+  - waiting for locator(&#39;#list .card&#39;)
+    14 × locator resolved to 1 element
+       - unexpected value &quot;1&quot;
+</pre>
+      
+    </li></ol>
+          </details>
+          <pre>Error: expect(locator).toHaveCount(expected) failed
+
+Locator:  locator(&#39;#list .card&#39;)
+Expected: 0
+Received: 1
+Timeout:  5000ms
+
+Call log:
+  - Expect &quot;toHaveCount&quot; locator(&#39;#list .card&#39;) with timeout 5000ms
+  - waiting for locator(&#39;#list .card&#39;)
+    14 × locator resolved to 1 element
+       - unexpected value &quot;1&quot;
+</pre>
+          <span class="attachment">error-context (text/markdown)</span>
+          
+        </div>
+      </article>
+<article class="test-card" id="scenario-29" data-status="expected">
+        <button class="test-heading" type="button" aria-expanded="false" aria-controls="details-29">
+          <span class="status expected">expected fail</span>
+          <span class="test-name">Analysis still appears when another stock is added while loading</span>
+          <span class="duration">5.87s</span>
+        </button>
+        <div class="test-meta">android-chrome › My stocks · features\stocks.feature:66 · 9 steps · fail</div>
+        <div class="test-details" id="details-29" hidden>
+          <details class="scenario-details" open>
+            <summary>Scenario execution · 9 steps</summary>
+            <ol class="step-list">
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given I open Market Buddy</span>
+      <span class="step-duration">0.07s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And I go to the &quot;My stocks&quot; tab</span>
+      <span class="step-duration">0.10s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">Given the AI response is delayed</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And the AI will answer &quot;Leaning: Sell&quot;</span>
+      <span class="step-duration">0.01s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">When I add the stock &quot;Infosys&quot; bought at &quot;1500&quot; for &quot;&quot;</span>
+      <span class="step-duration">0.12s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And I ask hold or sell for &quot;Infosys&quot;</span>
+      <span class="step-duration">0.06s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And I add the stock &quot;TCS&quot; bought at &quot;3000&quot; for &quot;&quot;</span>
+      <span class="step-duration">0.10s</span>
+      
+      
+    </li>
+    <li class="step passed">
+      <span class="step-icon">&#10003;</span>
+      <span class="step-title">And the delayed response arrives</span>
+      <span class="step-duration">0.04s</span>
+      
+      
+    </li>
+    <li class="step failed">
+      <span class="step-icon">!</span>
+      <span class="step-title">Then the card for &quot;Infosys&quot; shows &quot;Leaning: Sell&quot;</span>
+      <span class="step-duration">5.04s</span>
+      <pre>Error: expect(locator).toContainText(expected) failed
+
+Locator: locator(&#39;#list .card&#39;).filter({ has: getByText(&#39;Infosys&#39;, { exact: true }) })
+Expected substring: &quot;Leaning: Sell&quot;
+Received string:    &quot;InfosysBought at ₹1500 · Horizon: not setHold or sell?Remove&quot;
+Timeout: 5000ms
+
+Call log:
+  - Expect &quot;toContainText&quot; locator(&#39;#list .card&#39;).filter({ has: getByText(&#39;Infosys&#39;, { exact: true }) }) with timeout 5000ms
+  - waiting for locator(&#39;#list .card&#39;).filter({ has: getByText(&#39;Infosys&#39;, { exact: true }) })
+    14 × locator resolved to &lt;div class=&quot;card&quot;&gt;…&lt;/div&gt;
+       - unexpected value &quot;InfosysBought at ₹1500 · Horizon: not setHold or sell?Remove&quot;
+</pre>
+      
+    </li></ol>
+          </details>
+          <pre>Error: expect(locator).toContainText(expected) failed
+
+Locator: locator(&#39;#list .card&#39;).filter({ has: getByText(&#39;Infosys&#39;, { exact: true }) })
+Expected substring: &quot;Leaning: Sell&quot;
+Received string:    &quot;InfosysBought at ₹1500 · Horizon: not setHold or sell?Remove&quot;
+Timeout: 5000ms
+
+Call log:
+  - Expect &quot;toContainText&quot; locator(&#39;#list .card&#39;).filter({ has: getByText(&#39;Infosys&#39;, { exact: true }) }) with timeout 5000ms
+  - waiting for locator(&#39;#list .card&#39;).filter({ has: getByText(&#39;Infosys&#39;, { exact: true }) })
+    14 × locator resolved to &lt;div class=&quot;card&quot;&gt;…&lt;/div&gt;
+       - unexpected value &quot;InfosysBought at ₹1500 · Horizon: not setHold or sell?Remove&quot;
+</pre>
+          <span class="attachment">error-context (text/markdown)</span>
+          
+        </div>
+      </article><p id="no-matches" class="test-card" hidden>No scenarios match this selection.</p></section>
+  </main>
+  <script>
+    const cards=[...document.querySelectorAll('.test-card[data-status]')];
+    let filter='all';
+    function matchesFilter(card){return filter==='all'||(filter==='failed'?['failed','timedOut','interrupted'].includes(card.dataset.status):card.dataset.status===filter);}
+    function update(){const query=document.querySelector('#search').value.toLowerCase();let visible=0;cards.forEach(card=>{card.hidden=!matchesFilter(card)||!card.innerText.toLowerCase().includes(query);if(!card.hidden)visible++;});document.querySelector('#no-matches').hidden=visible!==0;}
+    function selectFilter(value){filter=value;document.querySelectorAll('.filters [data-filter]').forEach(item=>item.classList.toggle('active',item.dataset.filter===value));update();}
+    document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{document.querySelector('#search').value='';selectFilter(button.dataset.filter);if(button.hasAttribute('data-jump-to-first')){const first=cards.find(matchesFilter);if(first){first.scrollIntoView({behavior:'smooth',block:'center'});const heading=first.querySelector('.test-heading');if(heading.getAttribute('aria-expanded')==='false')heading.click();}}}));
+    document.querySelectorAll('[data-case-target]').forEach(link=>link.addEventListener('click',()=>{const card=document.getElementById('scenario-'+link.dataset.caseTarget);if(!card)return;document.querySelector('#search').value='';selectFilter(card.dataset.status);setTimeout(()=>{card.scrollIntoView({behavior:'smooth',block:'center'});const heading=card.querySelector('.test-heading');if(heading.getAttribute('aria-expanded')==='false')heading.click();},0);}));
+    document.querySelector('#search').addEventListener('input',update);
+    document.querySelectorAll('.test-heading').forEach(button=>button.addEventListener('click',()=>{const details=document.getElementById(button.getAttribute('aria-controls'));details.hidden=!details.hidden;button.setAttribute('aria-expanded',String(!details.hidden));}));
+  </script>
+</body>
+</html>
